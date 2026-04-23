@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Robotics Education Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-5 fw-bold">Welcome, {{ user.first_name }}!</h1>
+                <a href="{% url 'courses:list' %}" class="btn btn-primary-custom">
+                    <i class="fas fa-plus"></i> Browse Courses
+                </a>
+            </div>
+            
+            <p class="lead text-muted mb-5">Continue your robotics learning journey</p>
+        </div>
+    </div>
+    
+    {% if enrollments %}
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4">Your Enrolled Courses</h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for enrollment in enrollments %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if enrollment.course.image %}
+                            <img src="{{ enrollment.course.image }}" class="card-img-top" alt="{{ enrollment.course.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-primary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-robot fa-3x"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <span class="badge bg-{{ enrollment.course.level|default:'primary' }} mb-2">{{ enrollment.course.get_level_display|default:'Beginner' }}</span>
+                            <h5 class="card-title">{{ enrollment.course.title }}</h5>
+                            <p class="card-text">{{ enrollment.course.description|truncatewords:15 }}</p>
+                            
+                            <!-- Progress Bar -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <small class="text-muted">Progress</small>
+                                    <small class="text-muted fw-bold">{{ enrollment.progress_percentage }}%</small>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ enrollment.progress_percentage }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar"></i> Enrolled {{ enrollment.enrolled_at|date:"M d, Y" }}
+                                </small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{% url 'dashboard:course_detail' enrollment.course.pk %}" class="btn btn-primary w-100">
+                                Continue Learning <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-graduation-cap fa-5x text-muted mb-3"></i>
+                    <h3 class="text-muted mb-3">No Courses Yet</h3>
+                    <p class="text-muted mb-4">Start your robotics journey by enrolling in one of our amazing courses!</p>
+                    <a href="{% url 'courses:list' %}" class="btn btn-primary-custom btn-lg">
+                        <i class="fas fa-search"></i> Browse Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    
+    <!-- Quick Stats -->
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0">{{ enrollments|length }}</h4>
+                            <p class="mb-0">Enrolled Courses</p>
+                        </div>
+                        <i class="fas fa-book fa-2x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0">
+                                {% if enrollments %}
+                                    {% widthratio enrollments|selectattr:'progress_percentage'|sum:0 enrollments|length 1 %}%
+                                {% else %}
+                                    0%
+                                {% endif %}
+                            </h4>
+                            <p class="mb-0">Average Progress</p>
+                        </div>
+                        <i class="fas fa-chart-line fa-2x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0">
+                                {% if enrollments %}
+                                    {{ enrollments|selectattr:'completed_at'|list|length }}
+                                {% else %}
+                                    0
+                                {% endif %}
+                            </h4>
+                            <p class="mb-0">Completed Courses</p>
+                        </div>
+                        <i class="fas fa-trophy fa-2x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

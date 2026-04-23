@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Robotics Education Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Explore the World of Creative Robotics and Project Based Learning</h1>
+                <p class="lead mb-4">A way that leads towards the technological advancements in Robotics and AI</p>
+                <a href="{% url 'courses:list' %}" class="btn btn-primary-custom btn-lg me-3">
+                    <i class="fas fa-rocket"></i> Our Courses
+                </a>
+                <a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg">
+                    Learn More
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://via.placeholder.com/600x400/667eea/ffffff?text=Student+Learning+Robotics" 
+                     alt="Student Learning Robotics" 
+                     class="img-fluid rounded shadow-lg">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Courses Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Featured Courses</h2>
+                <p class="lead text-muted">Start your robotics journey with our carefully designed courses</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for course in featured_courses %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 course-card shadow-sm">
+                        {% if course.image %}
+                            <img src="{{ course.image }}" class="card-img-top" alt="{{ course.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-primary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-robot fa-3x"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <span class="badge bg-{{ course.level|default:'primary' }} mb-2">{{ course.get_level_display|default:'Beginner' }}</span>
+                            <h5 class="card-title">{{ course.title }}</h5>
+                            <p class="card-text">{{ course.description|truncatewords:20 }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-user-tie"></i> {{ course.instructor }}
+                                </small>
+                                <span class="fw-bold">${{ course.price }}</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{% url 'courses:detail' course.pk %}" class="btn btn-primary w-100">
+                                View Course <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center">
+                    <p class="text-muted">No courses available yet. Check back soon!</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <a href="{% url 'courses:list' %}" class="btn btn-outline-primary btn-lg">
+                    View All Courses <i class="fas fa-th"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Skills You'll Learn</h2>
+                <p class="lead text-muted">From basics to advanced robotics concepts</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-microchip fa-2x"></i>
+                    </div>
+                    <h5>Electronics</h5>
+                    <p class="text-muted">Circuit design and components</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-code fa-2x"></i>
+                    </div>
+                    <h5>Programming</h5>
+                    <p class="text-muted">Python and Arduino coding</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-cogs fa-2x"></i>
+                    </div>
+                    <h5>Mechanics</h5>
+                    <p class="text-muted">Building and assembly</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-brain fa-2x"></i>
+                    </div>
+                    <h5>AI Concepts</h5>
+                    <p class="text-muted">Machine learning basics</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Why Choose RoboLearn?</h2>
+                <p class="lead text-muted">The best platform for young robotics enthusiasts</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                    <h5>Expert Instructors</h5>
+                    <p class="text-muted">Learn from experienced robotics educators and engineers</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-hands-helping fa-3x text-success mb-3"></i>
+                    <h5>Hands-on Projects</h5>
+                    <p class="text-muted">Build real robots and projects from day one</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-certificate fa-3x text-warning mb-3"></i>
+                    <h5>Certificates</h5>
+                    <p class="text-muted">Earn certificates upon course completion</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

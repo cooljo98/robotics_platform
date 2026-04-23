@@ -1,0 +1,43 @@
+services:
+  # Django Web Service
+  - type: web
+    name: robotics-platform
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn robotics_platform.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DB_ENGINE
+        value: django.db.backends.postgresql
+      - key: DB_NAME
+        fromDatabase:
+          name: robotics-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: robotics-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: robotics-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: robotics-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: robotics-db
+          property: port
+
+databases:
+  - name: robotics-db
+    databaseName: robotics_platform
+    user: robotics_user
+    plan: free

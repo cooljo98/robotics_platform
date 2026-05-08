@@ -46,8 +46,14 @@
                                     <small class="text-muted">Progress</small>
                                     <small class="text-muted fw-bold">{{ enrollment.progress_percentage }}%</small>
                                 </div>
-                                <div class="progress" style="height: 8px;">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ enrollment.progress_percentage }}%"></div>
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar bg-success" role="progressbar" 
+                                         data-progress="{{ enrollment.progress_percentage }}"
+                                         aria-valuenow="{{ enrollment.progress_percentage }}" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100">
+                                        {{ enrollment.progress_percentage }}%
+                                    </div>
                                 </div>
                             </div>
                             
@@ -103,11 +109,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h4 class="mb-0">
-                                {% if enrollments %}
-                                    {% widthratio enrollments|selectattr:'progress_percentage'|sum:0 enrollments|length 1 %}%
-                                {% else %}
-                                    0%
-                                {% endif %}
+                                {{ average_progress }}%
                             </h4>
                             <p class="mb-0">Average Progress</p>
                         </div>
@@ -123,11 +125,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h4 class="mb-0">
-                                {% if enrollments %}
-                                    {{ enrollments|selectattr:'completed_at'|list|length }}
-                                {% else %}
-                                    0
-                                {% endif %}
+                                {{ completed_courses }}
                             </h4>
                             <p class="mb-0">Completed Courses</p>
                         </div>
@@ -138,4 +136,14 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const progressBars = document.querySelectorAll('[data-progress]');
+    progressBars.forEach(bar => {
+        const progress = bar.getAttribute('data-progress');
+        bar.style.width = progress + '%';
+    });
+});
+</script>
 {% endblock %}

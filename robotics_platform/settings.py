@@ -146,3 +146,11 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 LOGIN_URL = 'users:login'
 LOGIN_REDIRECT_URL = 'dashboard:home'
 LOGOUT_REDIRECT_URL = 'core:home'
+
+# CSRF Settings for development
+CSRF_TRUSTED_ORIGINS = [
+    'http://127.0.0.1:51877',
+    'http://localhost:51877',
+    'http://127.0.0.1:8000',
+    'http://localhost:8000',
+]

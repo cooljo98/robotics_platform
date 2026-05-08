@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Robotics Education Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Profile Sidebar -->
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mx-auto" style="width: 120px; height: 120px;">
+                            <i class="fas fa-user fa-3x"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mb-1">{{ user.get_full_name|default:user.username }}</h3>
+                    <p class="text-muted mb-3">@{{ user.username }}</p>
+                    
+                    <div class="mb-4">
+                        <span class="badge bg-success mb-2">Active Student</span>
+                        {% if user.is_staff %}
+                            <span class="badge bg-warning">Instructor</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="text-start mb-4">
+                        <div class="mb-3">
+                            <small class="text-muted d-block">Email</small>
+                            <strong>{{ user.email }}</strong>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted d-block">Member Since</small>
+                            <strong>{{ user.date_joined|date:"F d, Y" }}</strong>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted d-block">Last Login</small>
+                            <strong>{{ user.last_login|date:"F d, Y" }}</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-primary-custom mb-2">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                        <a href="{% url 'users:logout' %}" class="btn btn-outline-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Quick Stats -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-book fa-2x mb-2"></i>
+                            <h3 class="mb-0">{{ enrolled_courses|default:0 }}</h3>
+                            <p class="mb-0">Enrolled Courses</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-trophy fa-2x mb-2"></i>
+                            <h3 class="mb-0">{{ completed_courses|default:0 }}</h3>
+                            <p class="mb-0">Completed Courses</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-certificate fa-2x mb-2"></i>
+                            <h3 class="mb-0">{{ certificates|default:0 }}</h3>
+                            <p class="mb-0">Certificates Earned</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0"><i class="fas fa-history"></i> Recent Activity</h4>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Enrolled in Arduino Basics</h6>
+                                    <small class="text-muted">2 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Completed Lesson: Basic Electronics</h6>
+                                    <small class="text-muted">3 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item mb-3">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Earned Certificate: Introduction to Robotics</h6>
+                                    <small class="text-muted">1 week ago</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-1">Joined RoboLearn</h6>
+                                    <small class="text-muted">{{ user.date_joined|date:"M d, Y" }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0"><i class="fas fa-award"></i> Achievements</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="text-center">
+                                <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-star fa-2x"></i>
+                                </div>
+                                <h6 class="small">First Steps</h6>
+                                <small class="text-muted">Completed first lesson</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="text-center">
+                                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-fire fa-2x"></i>
+                                </div>
+                                <h6 class="small">On Fire</h6>
+                                <small class="text-muted">7-day streak</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="text-center">
+                                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-robot fa-2x"></i>
+                                </div>
+                                <h6 class="small">Robot Builder</h6>
+                                <small class="text-muted">Built first robot</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="text-center">
+                                <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-code fa-2x"></i>
+                                </div>
+                                <h6 class="small">Code Master</h6>
+                                <small class="text-muted">Completed coding course</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Learning Preferences -->
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0"><i class="fas fa-cog"></i> Learning Preferences</h4>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="skillLevel" class="form-label">Preferred Skill Level</label>
+                                <select class="form-select" id="skillLevel">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="learningStyle" class="form-label">Learning Style</label>
+                                <select class="form-select" id="learningStyle">
+                                    <option value="visual">Visual Learner</option>
+                                    <option value="hands-on">Hands-on</option>
+                                    <option value="reading">Reading-based</option>
+                                    <option value="mixed">Mixed Approach</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="interests" class="form-label">Areas of Interest</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="electronics" checked>
+                                        <label class="form-check-label" for="electronics">
+                                            Electronics
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="programming" checked>
+                                        <label class="form-check-label" for="programming">
+                                            Programming
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="mechanics">
+                                        <label class="form-check-label" for="mechanics">
+                                            Mechanics
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="ai">
+                                        <label class="form-check-label" for="ai">
+                                            AI & Machine Learning
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sensors">
+                                        <label class="form-check-label" for="sensors">
+                                            Sensors & Data
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="automation">
+                                        <label class="form-check-label" for="automation">
+                                            Automation
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="notifications" class="form-label">Email Notifications</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="courseUpdates" checked>
+                                <label class="form-check-label" for="courseUpdates">
+                                    Course updates and new lessons
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="progressReports" checked>
+                                <label class="form-check-label" for="progressReports">
+                                    Weekly progress reports
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Monthly newsletter
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="fas fa-save"></i> Save Preferences
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 40px;
+    bottom: -20px;
+    width: 2px;
+    background-color: #e9ecef;
+}
+
+.timeline-item:last-child::before {
+    display: none;
+}
+</style>
+{% endblock %}

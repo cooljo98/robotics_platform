@@ -6,8 +6,21 @@ from courses.models import Course, Enrollment, LessonProgress
 def dashboard_home(request):
     """Student dashboard homepage"""
     enrollments = Enrollment.objects.filter(user=request.user, is_active=True)
+    
+    # Calculate average progress
+    if enrollments:
+        total_progress = sum(enrollment.progress_percentage for enrollment in enrollments)
+        average_progress = total_progress // len(enrollments)
+    else:
+        average_progress = 0
+    
+    # Count completed courses
+    completed_courses = enrollments.filter(completed_at__isnull=False).count()
+    
     context = {
         'enrollments': enrollments,
+        'average_progress': average_progress,
+        'completed_courses': completed_courses,
     }
     return render(request, 'dashboard/home.html', context)
 

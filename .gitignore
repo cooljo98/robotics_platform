@@ -36,10 +36,11 @@ ENV/
 env.bak/
 venv.bak/
 
-# Static and media files
-/static/
+# Static and media files (but allow images)
 /media/
 /staticfiles/
+/static/css/
+/static/js/
 
 # IDE
 .vscode/

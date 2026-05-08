@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geosen Press International - Robotics Education Platform</title>
+    <meta http-equiv="refresh" content="0; url=/">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #15803d 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .logo span {
+            display: block;
+        }
+        .logo .main {
+            color: #15803d;
+        }
+        .logo .sub {
+            color: #1e3a8a;
+            font-size: 2rem;
+        }
+        .loading {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+        }
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #facc15;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <span class="main">GESEN PRESS</span>
+            <span class="sub">INTERNATIONAL</span>
+        </div>
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading Robotics Education Platform...</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Robotics Education Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-4">Get in Touch</h1>
+                <p class="lead mb-0">We'd love to hear from you! Reach out with any questions or feedback.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="mb-4">Send us a Message</h2>
+                        
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="">Choose a subject...</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="courses">Course Information</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="partnership">Partnership Opportunities</option>
+                                    <option value="feedback">Feedback</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for updates and robotics tips
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary-custom btn-lg">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <h3 class="mb-4">Contact Information</h3>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-map-marker-alt fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Address</h5>
+                                    <p class="text-muted mb-0">
+                                        123 Robotics Lane<br>
+                                        Tech City, TC 12345<br>
+                                        United States
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-phone fa-2x text-success me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Phone</h5>
+                                    <p class="text-muted mb-0">
+                                        +1 (555) 123-4567<br>
+                                        Mon-Fri: 9AM-6PM EST
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-envelope fa-2x text-warning me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Email</h5>
+                                    <p class="text-muted mb-0">
+                                        info@robolearn.com<br>
+                                        support@robolearn.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="mb-4">Office Hours</h3>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-2"><strong>Monday - Friday</strong></p>
+                                <p class="text-muted">9:00 AM - 6:00 PM</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>Saturday</strong></p>
+                                <p class="text-muted">10:00 AM - 4:00 PM</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>Sunday</strong></p>
+                                <p class="text-muted">Closed</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>Holidays</strong></p>
+                                <p class="text-muted">Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Visit Our Campus</h2>
+                <p class="lead text-muted">Come see our robotics lab and meet our team in person</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-body p-0">
+                        <div class="bg-primary text-white p-4">
+                            <h3 class="mb-3"><i class="fas fa-map-marked-alt"></i> Interactive Map</h3>
+                            <p class="mb-0">Find us easily with our interactive campus map</p>
+                        </div>
+                        <div class="p-4">
+                            <img src="https://via.placeholder.com/1200x400/667eea/ffffff?text=Interactive+Campus+Map" 
+                                 alt="Campus Map" 
+                                 class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Frequently Asked Questions</h2>
+                <p class="lead text-muted">Quick answers to common questions</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What age groups do you serve?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We serve students from ages 8-18, with courses specifically designed for different age groups and skill levels. Our beginner courses are perfect for younger students, while advanced courses challenge older students.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Do I need prior experience to join?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                No prior experience is required! We offer beginner courses that start with the fundamentals. Our instructors are skilled at working with students at all levels.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                What equipment do I need?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                For online courses, you'll need a computer with internet access. Some courses may require specific robotics kits, which we can help you acquire. We provide detailed equipment lists for each course.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="accordion" id="faqAccordion2">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                How do I track my progress?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                            <div class="accordion-body">
+                                Each student gets a personal dashboard where they can track course progress, view completed lessons, and see certificates earned. Parents can also access progress reports.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                Are there in-person classes available?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                            <div class="accordion-body">
+                                Yes! We offer both online and in-person classes at our campus. In-person classes include hands-on access to our robotics lab and equipment.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                What is your refund policy?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                            <div class="accordion-body">
+                                We offer a 30-day money-back guarantee for all courses. If you're not satisfied with the course within the first 30 days, we'll provide a full refund.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-4">Connect With Us</h2>
+                <p class="lead mb-4">Follow us on social media for updates, tips, and robotics news</p>
+                
+                <div class="d-flex justify-content-center">
+                    <a href="#" class="btn btn-light btn-lg me-3">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="#" class="btn btn-light btn-lg me-3">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </a>
+                    <a href="#" class="btn btn-light btn-lg me-3">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="#" class="btn btn-light btn-lg me-3">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                    <a href="#" class="btn btn-light btn-lg">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,446 @@
+{% extends 'base.html' %}
+
+{% block title %}Gallery - Robotics Education Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-4">Student Gallery</h1>
+                <p class="lead mb-0">Showcasing amazing robotics projects created by our talented students</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+                    <button class="btn btn-primary active" data-filter="all">All Projects</button>
+                    <button class="btn btn-outline-primary" data-filter="beginner">Beginner</button>
+                    <button class="btn btn-outline-primary" data-filter="intermediate">Intermediate</button>
+                    <button class="btn btn-outline-primary" data-filter="advanced">Advanced</button>
+                    <button class="btn btn-outline-primary" data-filter="competition">Competition</button>
+                    <button class="btn btn-outline-primary" data-filter="innovation">Innovation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row" id="galleryGrid">
+            <!-- Project 1: Line Following Robot -->
+            <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="beginner">
+                <div class="card shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://via.placeholder.com/400x300/667eea/ffffff?text=Line+Following+Robot" 
+                             class="card-img-top" alt="Line Following Robot">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-primary">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Smart Line Following Robot</h5>
+                        <p class="card-text text-muted">An autonomous robot that follows a black line using infrared sensors. Built with Arduino and DC motors.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> Alex Johnson, Age 12
+                            </small>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#project1Modal">
+                            <i class="fas fa-expand"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Robotic Arm -->
+            <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="intermediate">
+                <div class="card shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://via.placeholder.com/400x300/28a745/ffffff?text=Robotic+Arm" 
+                             class="card-img-top" alt="Robotic Arm">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-success">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">6-DOF Robotic Arm</h5>
+                        <p class="card-text text-muted">A 6-degree-of-freedom robotic arm controlled by servo motors. Can pick and place objects with precision.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> Sarah Chen, Age 15
+                            </small>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#project2Modal">
+                            <i class="fas fa-expand"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Maze Solver -->
+            <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="advanced">
+                <div class="card shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://via.placeholder.com/400x300/ffc107/000000?text=Maze+Solver" 
+                             class="card-img-top" alt="Maze Solver Robot">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-warning">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">AI-Powered Maze Solver</h5>
+                        <p class="card-text text-muted">Uses computer vision and pathfinding algorithms to navigate complex mazes autonomously.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> Mike Rodriguez, Age 17
+                            </small>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#project3Modal">
+                            <i class="fas fa-expand"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Drone Project -->
+            <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="intermediate">
+                <div class="card shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://via.placeholder.com/400x300/17a2b8/ffffff?text=Quadcopter" 
+                             class="card-img-top" alt="Quadcopter Drone">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Custom Quadcopter</h5>
+                        <p class="card-text text-muted">Built from scratch with flight controller and GPS navigation. Features autonomous flight capabilities.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> Emma Thompson, Age 16
+                            </small>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#project4Modal">
+                            <i class="fas fa-expand"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: Competition Robot -->
+            <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="competition">
+                <div class="card shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://via.placeholder.com/400x300/dc3545/ffffff?text=Competition+Bot" 
+                             class="card-img-top" alt="Competition Robot">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-danger">Competition</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Sumo Wrestling Robot</h5>
+                        <p class="card-text text-muted">Designed for robotics competitions. Features powerful motors and strategic programming for battle.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> Team Alpha, Ages 14-16
+                            </small>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#project5Modal">
+                            <i class="fas fa-expand"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6: Innovation Project -->
+            <div class="col-lg-4 col-md-6 mb-4 gallery-item" data-category="innovation">
+                <div class="card shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://via.placeholder.com/400x300/6f42c1/ffffff?text=Smart+Home" 
+                             class="card-img-top" alt="Smart Home Assistant">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-purple">Innovation</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Smart Home Assistant</h5>
+                        <p class="card-text text-muted">IoT-based home automation system with voice control and mobile app integration.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> Lisa Park, Age 15
+                            </small>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#project6Modal">
+                            <i class="fas fa-expand"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Gallery Statistics</h2>
+                <p class="lead text-muted">Amazing projects from our creative students</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <h2 class="display-4 fw-bold text-primary">250+</h2>
+                    <p class="lead">Student Projects</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <h2 class="display-4 fw-bold text-success">180+</h2>
+                    <p class="lead">Young Innovators</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <h2 class="display-4 fw-bold text-warning">15+</h2>
+                    <p class="lead">Competition Wins</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <h2 class="display-4 fw-bold text-info">50+</h2>
+                    <p class="lead">Innovation Awards</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Submit Project Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="display-5 fw-bold mb-4">Share Your Project!</h2>
+                        <p class="lead text-muted mb-4">Have an amazing robotics project? Submit it to our gallery and inspire others!</p>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-camera fa-3x text-primary mb-3"></i>
+                                    <h5>Take Photos</h5>
+                                    <p class="text-muted">Capture clear images of your project from different angles</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-file-alt fa-3x text-success mb-3"></i>
+                                    <h5>Describe It</h5>
+                                    <p class="text-muted">Write about your project, challenges, and what you learned</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-upload fa-3x text-warning mb-3"></i>
+                                    <h5>Submit</h5>
+                                    <p class="text-muted">Upload your project to be featured in our gallery</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid d-md-flex justify-content-center mt-4">
+                            <button class="btn btn-primary-custom btn-lg me-md-3">
+                                <i class="fas fa-plus"></i> Submit Your Project
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-info-circle"></i> Submission Guidelines
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modals for Project Details -->
+<!-- Project 1 Modal -->
+<div class="modal fade" id="project1Modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Smart Line Following Robot</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <img src="https://via.placeholder.com/600x400/667eea/ffffff?text=Line+Following+Robot+Details" 
+                             class="img-fluid rounded" alt="Line Following Robot Details">
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Project Details</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>Student:</strong> Alex Johnson</li>
+                            <li><strong>Age:</strong> 12</li>
+                            <li><strong>Course:</strong> Arduino Basics</li>
+                            <li><strong>Duration:</strong> 3 weeks</li>
+                            <li><strong>Difficulty:</strong> Beginner</li>
+                        </ul>
+                        
+                        <h6 class="mt-3">Components Used</h6>
+                        <ul class="small">
+                            <li>Arduino Uno</li>
+                            <li>IR Sensors (x2)</li>
+                            <li>DC Motors (x2)</li>
+                            <li>L298N Motor Driver</li>
+                            <li>Chassis and Wheels</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Project Description</h6>
+                    <p>This autonomous robot follows a black line on a white surface using infrared sensors. The robot detects the line and adjusts its path accordingly using a simple control algorithm.</p>
+                    
+                    <h6>Key Features</h6>
+                    <ul>
+                        <li>Automatic line detection and following</li>
+                        <li>Adjustable speed control</li>
+                        <li>Battery-powered for portability</li>
+                        <li>LED indicators for sensor status</li>
+                    </ul>
+                    
+                    <h6>What I Learned</h6>
+                    <p>"Building this robot taught me about sensor integration, motor control, and basic programming logic. It was amazing to see my code control physical movement!" - Alex</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Like Project</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.badge.bg-purple {
+    background-color: #6f42c1 !important;
+}
+
+.gallery-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+.gallery-item.hidden {
+    display: none;
+}
+
+.btn.active {
+    background-color: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+</style>
+
+<script>
+// Simple filter functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter items
+            galleryItems.forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}
